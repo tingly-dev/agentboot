@@ -43,10 +43,9 @@ func (r *Runner) Execute(ctx context.Context, prompt string, opts ExecutionOptio
 	if len(spec.Command) == 0 {
 		return nil, errors.New("empty launch command")
 	}
-	if spec.Sandbox == nil {
-		// Every driver's process is confined the same way; the factory
-		// refuses to start one it cannot confine.
-		spec.Sandbox = opts.Sandbox
+	if spec.LaunchExtra == nil {
+		// Every driver's process is handed to the factory the same way.
+		spec.LaunchExtra = opts.LaunchExtra
 	}
 
 	if r.transportFactory == nil {

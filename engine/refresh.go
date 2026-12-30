@@ -38,7 +38,7 @@ const (
 // The live controls apply to every state: permission rules take effect from
 // the process's next tool call, the permission mode immediately, the model
 // from the next turn. A change only a fresh process can pick up (env, MCP,
-// the rest of the settings file, the system prompt, sandbox) closes the
+// the rest of the settings file, the system prompt, host launch data) closes the
 // process only when nothing would be lost — it is idle, with no background
 // task; otherwise the next turn's launch-signature check restarts it.
 //

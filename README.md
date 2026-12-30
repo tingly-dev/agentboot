@@ -5,8 +5,7 @@ stream-JSON/control protocol: process management, protocol parsing, and
 permission/ask routing behind one `AgentService` entry point.
 
 It was split out of [tingly-box](https://github.com/tingly-dev/tingly-box)
-(history preserved) and never imports tingly-box internals; its only
-tingly-box dependency is the `sandbox` module.
+(history preserved) and has no tingly-box dependency.
 
 The execution core (`Runner` + `AgentDriver` + `AgentTransport` +
 `process`/`protocol`) is agent-neutral — that seam exists for testability

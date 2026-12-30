@@ -797,8 +797,8 @@ func launchSignature(opts agentboot.ExecutionOptions) string {
 		}
 	}
 	mcpHash := sha256.Sum256(mcpConfig)
-	// A changed sandbox (turned on or off, other mounts) needs a new process.
-	sandbox, _ := json.Marshal(opts.Sandbox)
+	// Changed host launch data needs a new process.
+	launchExtra := string(opts.LaunchExtra)
 	suggest := ""
 	if opts.PromptSuggestions {
 		suggest = "suggest"
@@ -827,5 +827,5 @@ func launchSignature(opts agentboot.ExecutionOptions) string {
 		promptText += "\x00" + opts.OutputStyle
 	}
 	prompt := sha256.Sum256([]byte(promptText))
-	return opts.Entrypoint + "\x00" + suggest + "\x00" + settings + "\x00" + opts.Effort + "\x00" + strings.Join(env, "\x00") + "\x00" + hex.EncodeToString(mcpHash[:]) + "\x00" + string(sandbox) + "\x00" + hex.EncodeToString(prompt[:])
+	return opts.Entrypoint + "\x00" + suggest + "\x00" + settings + "\x00" + opts.Effort + "\x00" + strings.Join(env, "\x00") + "\x00" + hex.EncodeToString(mcpHash[:]) + "\x00" + launchExtra + "\x00" + hex.EncodeToString(prompt[:])
 }

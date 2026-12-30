@@ -12,8 +12,6 @@ import (
 
 	"github.com/tingly-dev/agentboot"
 	"github.com/tingly-dev/agentboot/engine/enginetest"
-	"github.com/tingly-dev/agentboot/process"
-	"github.com/tingly-dev/tingly-box/sandbox"
 )
 
 // memStore records what the engine writes.
@@ -134,12 +132,12 @@ func TestLaunchSignatureChangesWhenTheOutputStyleChanges(t *testing.T) {
 	}
 }
 
-func TestLaunchSignatureChangesWhenTheSandboxChanges(t *testing.T) {
+func TestLaunchSignatureChangesWhenTheHostLaunchDataChanges(t *testing.T) {
 	off := agentboot.ExecutionOptions{}
-	on := agentboot.ExecutionOptions{Sandbox: &process.Sandbox{Runtime: "bwrap", Policy: sandbox.Policy{Storage: sandbox.Storage{Mounts: []sandbox.Mount{{Path: "/w"}}}}}}
-	more := agentboot.ExecutionOptions{Sandbox: &process.Sandbox{Runtime: "bwrap", Policy: sandbox.Policy{Storage: sandbox.Storage{Mounts: []sandbox.Mount{{Path: "/w"}, {Path: "/lib"}}}}}}
+	on := agentboot.ExecutionOptions{LaunchExtra: json.RawMessage(`{"mounts":["/w"]}`)}
+	more := agentboot.ExecutionOptions{LaunchExtra: json.RawMessage(`{"mounts":["/w","/lib"]}`)}
 	if launchSignature(off) == launchSignature(on) || launchSignature(on) == launchSignature(more) {
-		t.Fatal("turning the sandbox on or changing its mounts must restart the resident process")
+		t.Fatal("changing the host's launch data must restart the resident process")
 	}
 }
 

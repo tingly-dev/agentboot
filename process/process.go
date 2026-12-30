@@ -9,6 +9,7 @@ package process
 
 import (
 	"context"
+	"encoding/json"
 	"io"
 	"os/exec"
 )
@@ -38,9 +39,12 @@ type LaunchSpec struct {
 	// them.
 	Stderr io.Writer
 
-	// Sandbox, if non-nil, runs the process isolated by a runtime of the
-	// sandbox module. A factory that cannot isolate it must refuse to start it.
-	Sandbox *Sandbox
+	// LaunchExtra is host-defined data for the Factory that starts this
+	// process (for example how a host wants it wrapped or placed). It is
+	// opaque to agentboot, which only carries it from ExecutionOptions; the
+	// default OSExecFactory ignores it. A Factory that cannot honour what it
+	// finds here must refuse to start the process.
+	LaunchExtra json.RawMessage
 }
 
 // BuildCmd converts the specification into an exec.Cmd.

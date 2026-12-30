@@ -7,7 +7,6 @@ require (
 	github.com/google/uuid v1.6.0
 	github.com/sirupsen/logrus v1.10.2
 	github.com/stretchr/testify v1.12.1
-	github.com/tingly-dev/tingly-box/sandbox v0.0.0-20261227091805-ba3e3d03dee8
 	go.uber.org/goleak v1.3.0
 )
 

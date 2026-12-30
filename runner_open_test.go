@@ -180,3 +180,27 @@ func requireTurnComplete(t *testing.T, session agentboot.PersistentSession) *age
 	t.Fatal("session Events() closed before a TurnCompleteEvent arrived")
 	return nil
 }
+
+func TestRunner_Open_HostLaunchDataReachesTheFactory(t *testing.T) {
+	factory := process.NewFakeFactory()
+	factory.OnStart = func(_ context.Context, _ process.LaunchSpec, h *process.FakeHandle) {
+		go func() {
+			_, _ = decodeOne(json.NewDecoder(h.StdinR))
+			writeResult(t, h, false)
+			h.FinishOutput()
+			h.SignalExit(nil)
+		}()
+	}
+	agent := claude.NewAgentWithFactory(claude.Config{}, factory)
+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+	defer cancel()
+
+	session, err := agent.Open(ctx, "hi", agentboot.ExecutionOptions{LaunchExtra: json.RawMessage(`{"wrap":"x"}`)})
+	require.NoError(t, err)
+	requireTurnComplete(t, session)
+	require.NoError(t, session.Close(ctx))
+
+	starts := factory.Starts()
+	require.Len(t, starts, 1)
+	assert.JSONEq(t, `{"wrap":"x"}`, string(starts[0].LaunchExtra))
+}

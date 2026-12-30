@@ -1,10 +1,9 @@
 package agentboot
 
 import (
+	"encoding/json"
 	"io"
 	"time"
-
-	"github.com/tingly-dev/agentboot/process"
 )
 
 // SessionCloseTimeout bounds how long callers wait for a process or
@@ -49,9 +48,10 @@ type ExecutionContext struct {
 // ExecutionOptions controls agent execution.
 type ExecutionOptions struct {
 	ProjectPath string
-	// Sandbox, if non-nil, confines the agent process to the paths it lists
-	// (process.Sandbox); the process is not started without it.
-	Sandbox      *process.Sandbox
+	// LaunchExtra is host-defined data for the process Factory the host
+	// injected (see process.LaunchSpec.LaunchExtra). agentboot does not read
+	// it; a change restarts a resident process, since the launch differs.
+	LaunchExtra  json.RawMessage
 	OutputFormat OutputFormat
 	// Timeout overrides the Runner default. Zero uses the configured default;
 	// a negative value explicitly disables the default timeout.
