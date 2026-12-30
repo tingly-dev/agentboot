@@ -3,15 +3,15 @@
 > 状态：已实现（Claude Code 一个适配层）。原语本身的定义、种类和分阶段计划在
 > [agentboot-primitives.md](./agentboot-primitives.md)（唯一的原语文档），本文只记实现上的关键决定。
 >
-> 相关：CLI 实测事实 [`agentboot/claude/ref/live-control.md`](../agentboot/claude/ref/live-control.md)；
-> 研究记录 [`.research/mid-turn-injection.md`](../.research/mid-turn-injection.md)、
-> [`.research/slash-commands-claude-code.md`](../.research/slash-commands-claude-code.md)；
-> 宿主一侧 `projects/.design/` 的 [worker-loop.md](../projects/.design/worker-loop.md)、
-> [thread-liveness.md](../projects/.design/thread-liveness.md)、
-> [background-tasks.md](../projects/.design/background-tasks.md)、
-> [coordinator-session.md](../projects/.design/coordinator-session.md)、
-> [next-prompt-suggestions.md](../projects/.design/next-prompt-suggestions.md)、
-> [session-commands.md](../projects/.design/session-commands.md)。
+> 相关：CLI 实测事实 [`claude/ref/live-control.md`](../claude/ref/live-control.md)；
+> 研究记录 [`claude-code-mid-turn-injection.md`](./claude-code-mid-turn-injection.md)、
+> [`claude-code-slash-commands.md`](./claude-code-slash-commands.md)；
+> 宿主一侧 `projects/.design/` 的 [worker-loop.md](https://github.com/tingly-dev/tingly-box/blob/main/projects/.design/worker-loop.md)、
+> [thread-liveness.md](https://github.com/tingly-dev/tingly-box/blob/main/projects/.design/thread-liveness.md)、
+> [background-tasks.md](https://github.com/tingly-dev/tingly-box/blob/main/projects/.design/background-tasks.md)、
+> [coordinator-session.md](https://github.com/tingly-dev/tingly-box/blob/main/projects/.design/coordinator-session.md)、
+> [next-prompt-suggestions.md](https://github.com/tingly-dev/tingly-box/blob/main/projects/.design/next-prompt-suggestions.md)、
+> [session-commands.md](https://github.com/tingly-dev/tingly-box/blob/main/projects/.design/session-commands.md)。
 
 ## 0 背景
 
@@ -62,7 +62,7 @@ agentboot 让宿主（今天是 Projects，IM 经 Projects 线程接入）用七
 | 决定 | 理由 |
 |---|---|
 | `Engine.Start` 开一轮；`Inject`（`PersistentSession.Inject`）把消息写进正在跑的一轮；空闲时 `Inject` 返回 `ErrNoTurnInFlight`，轮中 `Send` 仍返回 `ErrTurnInFlight` | 插入是明确的动作，不放宽轮次规则 |
-| "写进去"不等于"读到了"：CLI 在下一次请求模型时才读，也就是当前工具调用返回之后；轮在那之前结束，CLI 把它当成下一轮自己跑 | 实测见 `.research/mid-turn-injection.md`（CLI 2.1.259） |
+| "写进去"不等于"读到了"：CLI 在下一次请求模型时才读，也就是当前工具调用返回之后；轮在那之前结束，CLI 把它当成下一轮自己跑 | 实测见 `claude-code-mid-turn-injection.md`（CLI 2.1.259） |
 | agent 能不能插入由适配层声明（`MidTurnInputEncoder`）；不能时返回 `ErrInjectUnsupported`，宿主退回到下一轮再发 | 插入是可选能力 |
 | 宿主的消息与 agent 自己开的轮撞上时，消息不送出，回执 `TurnEnd.NotSent`，时间线说明原因 | 结果未知的输入绝不静默重放 |
 | 一轮里写进过插入消息时，它的结果之后会话"未定"：`Conductor.RunTurn` 先等 agent 报 idle 或自开一轮（最多 3 秒，`settle.go`），自开了就回 `ErrTurnInFlight` | 实测 2.1.337：轮在读到插入消息前结束（停止）时，CLI 在结果后不报 idle、直接自开一轮处理它；宿主在这个空隙发的消息会被当成那一轮的，回复错位、自己的回复成了无人认领的轮。只在有插入的轮之后等，不改变 R8 |

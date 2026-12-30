@@ -8,11 +8,11 @@
 > 这类功能和以后可能加的功能。
 >
 > 相关：[agentboot-runtime.md](./agentboot-runtime.md)（实现）、
-> [`projects/.design/session-commands.md`](../projects/.design/session-commands.md)（宿主的会话命令）、
+> [`projects/.design/session-commands.md`](https://github.com/tingly-dev/tingly-box/blob/main/projects/.design/session-commands.md)（宿主的会话命令）、
 > [composer-skills.md](./composer-skills.md)、
-> [`projects/.design/worker-loop.md`](../projects/.design/worker-loop.md)、
-> [`projects/.design/thread-liveness.md`](../projects/.design/thread-liveness.md)、
-> [`projects/.design/next-prompt-suggestions.md`](../projects/.design/next-prompt-suggestions.md)。
+> [`projects/.design/worker-loop.md`](https://github.com/tingly-dev/tingly-box/blob/main/projects/.design/worker-loop.md)、
+> [`projects/.design/thread-liveness.md`](https://github.com/tingly-dev/tingly-box/blob/main/projects/.design/thread-liveness.md)、
+> [`projects/.design/next-prompt-suggestions.md`](https://github.com/tingly-dev/tingly-box/blob/main/projects/.design/next-prompt-suggestions.md)。
 
 ## 0 结论
 

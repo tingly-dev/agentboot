@@ -1,7 +1,7 @@
 # Claude Code 参考资料（`agentboot/claude/ref`）
 
 实测或采集到的 Claude Code CLI 事实，供 `agentboot/claude` 适配层查对。只记事实，每条注明 CLI
-版本；设计决定在 [`.design/agentboot-runtime.md`](../../../.design/agentboot-runtime.md)。
+版本；设计决定在 [`.design/agentboot-runtime.md`](../../.design/agentboot-runtime.md)。
 
 ## 文件
 
@@ -9,6 +9,7 @@
 | --- | --- | --- |
 | [`live-control.md`](./live-control.md) | 常驻进程的实测行为：轮中插入、控制请求、`apply_flag_settings`、`initialize`、`session_state_changed`、空闲与结果分开的情形 | 代码注释引用；对应的流录在 `../testdata/claude-2.1.337-session-state*.jsonl`，被测试读 |
 | [`live-control-spike.py`](./live-control-spike.py)、[`live-settings-spike.py`](./live-settings-spike.py) | 复现上面事实的脚本（要 `claude` 和凭证；探测时按项目约定隔离 HOME、关闭自动更新） | 手工 |
+| [`inject-probe.py`](./inject-probe.py)、[`slash-command-probe.py`](./slash-command-probe.py)、[`slash-command-probe-steps.py`](./slash-command-probe-steps.py)、[`slash-command-oneshot-probe.py`](./slash-command-oneshot-probe.py) | 轮中插入与斜杠命令的探针；结论在 [`../../.design/claude-code-mid-turn-injection.md`](../../.design/claude-code-mid-turn-injection.md)、[`../../.design/claude-code-slash-commands.md`](../../.design/claude-code-slash-commands.md)（要 `claude`；`RUN_MOCK=1` 用脚本模型） | 手工 |
 | [`stream-json.schema.json`](./stream-json.schema.json) | stream-json 消息的 JSON Schema（draft-07），宽松、向前兼容 | 只作参考，没有代码或测试加载它 |
 | [`assistant.json`](./assistant.json) | 一条 `assistant` 消息的完整结构样本（由 Go Anthropic SDK 序列化） | 只作参考 |
 
