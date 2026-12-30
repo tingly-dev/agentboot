@@ -3,8 +3,8 @@ package claude
 import (
 	"fmt"
 
-	"github.com/tingly-dev/tingly-box/agentboot"
-	claudesession "github.com/tingly-dev/tingly-box/agentboot/claude/session"
+	"github.com/tingly-dev/agentboot"
+	claudesession "github.com/tingly-dev/agentboot/claude/session"
 )
 
 type serviceConfig struct {

@@ -8,8 +8,8 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"github.com/tingly-dev/tingly-box/agentboot"
-	"github.com/tingly-dev/tingly-box/agentboot/protocol"
+	"github.com/tingly-dev/agentboot"
+	"github.com/tingly-dev/agentboot/protocol"
 )
 
 // slashFixture is the stream of one real Claude Code 2.1.259 process: two

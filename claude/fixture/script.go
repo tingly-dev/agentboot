@@ -5,7 +5,7 @@ import (
 	"fmt"
 
 	"github.com/google/uuid"
-	"github.com/tingly-dev/tingly-box/agentboot/claude"
+	"github.com/tingly-dev/agentboot/claude"
 )
 
 // Step is one entry in a [Script]. Each Step produces one JSON-encoded line

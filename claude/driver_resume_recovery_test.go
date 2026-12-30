@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tingly-dev/tingly-box/agentboot"
+	"github.com/tingly-dev/agentboot"
 )
 
 // A recovery launch (empty prompt, ResumeInterruptedTurn) must inject no

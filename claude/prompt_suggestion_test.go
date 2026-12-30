@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tingly-dev/tingly-box/agentboot"
-	"github.com/tingly-dev/tingly-box/agentboot/protocol"
+	"github.com/tingly-dev/agentboot"
+	"github.com/tingly-dev/agentboot/protocol"
 )
 
 // Claude Code started with --prompt-suggestions writes a prompt_suggestion

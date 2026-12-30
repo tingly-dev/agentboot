@@ -4,8 +4,8 @@ import (
 	"sync"
 
 	"github.com/sirupsen/logrus"
-	"github.com/tingly-dev/tingly-box/agentboot"
-	"github.com/tingly-dev/tingly-box/agentboot/transcript"
+	"github.com/tingly-dev/agentboot"
+	"github.com/tingly-dev/agentboot/transcript"
 )
 
 // newTranscript returns the transcript of one agent process: the agent's

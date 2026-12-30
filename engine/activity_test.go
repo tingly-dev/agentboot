@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tingly-dev/tingly-box/agentboot"
-	"github.com/tingly-dev/tingly-box/agentboot/engine/enginetest"
+	"github.com/tingly-dev/agentboot"
+	"github.com/tingly-dev/agentboot/engine/enginetest"
 )
 
 func idleEngine(t *testing.T, limit time.Duration, script func(*enginetest.Turn) error) (*Engine, recorder) {

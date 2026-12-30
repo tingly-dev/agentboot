@@ -4,7 +4,7 @@ import (
 	"io"
 	"time"
 
-	"github.com/tingly-dev/tingly-box/agentboot/process"
+	"github.com/tingly-dev/agentboot/process"
 )
 
 // SessionCloseTimeout bounds how long callers wait for a process or

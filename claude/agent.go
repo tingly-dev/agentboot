@@ -3,8 +3,8 @@ package claude
 import (
 	"context"
 
-	"github.com/tingly-dev/tingly-box/agentboot"
-	"github.com/tingly-dev/tingly-box/agentboot/process"
+	"github.com/tingly-dev/agentboot"
+	"github.com/tingly-dev/agentboot/process"
 )
 
 // Agent implements the agentboot.Agent interface for Claude Code.

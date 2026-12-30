@@ -9,9 +9,9 @@ import (
 	"testing"
 
 	anthropic "github.com/anthropics/anthropic-sdk-go/v2"
-	"github.com/tingly-dev/tingly-box/agentboot"
-	"github.com/tingly-dev/tingly-box/agentboot/protocol"
-	"github.com/tingly-dev/tingly-box/agentboot/transcript"
+	"github.com/tingly-dev/agentboot"
+	"github.com/tingly-dev/agentboot/protocol"
+	"github.com/tingly-dev/agentboot/transcript"
 )
 
 func assistantCall(id string, parent *string, in, cacheRead, out int64) *AssistantMessage {

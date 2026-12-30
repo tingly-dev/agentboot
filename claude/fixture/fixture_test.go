@@ -5,9 +5,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tingly-dev/tingly-box/agentboot"
-	"github.com/tingly-dev/tingly-box/agentboot/claude"
-	"github.com/tingly-dev/tingly-box/agentboot/claude/fixture"
+	"github.com/tingly-dev/agentboot"
+	"github.com/tingly-dev/agentboot/claude"
+	"github.com/tingly-dev/agentboot/claude/fixture"
 )
 
 // TestFixture_AssistantThenResult drives a full execution end-to-end through

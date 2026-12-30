@@ -3,8 +3,8 @@ package claude
 import (
 	"testing"
 
-	"github.com/tingly-dev/tingly-box/agentboot"
-	"github.com/tingly-dev/tingly-box/agentboot/protocol"
+	"github.com/tingly-dev/agentboot"
+	"github.com/tingly-dev/agentboot/protocol"
 )
 
 // A permission prompt carries why Claude Code asked, so a thread that prompts

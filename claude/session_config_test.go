@@ -8,7 +8,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"github.com/tingly-dev/tingly-box/agentboot"
+	"github.com/tingly-dev/agentboot"
 )
 
 func render(t *testing.T, c agentboot.SessionConfig) map[string]any {

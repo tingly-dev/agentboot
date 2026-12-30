@@ -9,8 +9,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/tingly-dev/tingly-box/agentboot/process"
-	"github.com/tingly-dev/tingly-box/agentboot/protocol"
+	"github.com/tingly-dev/agentboot/process"
+	"github.com/tingly-dev/agentboot/protocol"
 )
 
 // Sentinel errors returned by [PersistentSession.Send] / [PersistentSession.Respond].

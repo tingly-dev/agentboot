@@ -1,6 +1,6 @@
 package claude
 
-import "github.com/tingly-dev/tingly-box/agentboot"
+import "github.com/tingly-dev/agentboot"
 
 // EnvEnableToolSearch, "false", makes Claude Code offer MCP tools with the
 // first model request instead of behind its ToolSearch tool.

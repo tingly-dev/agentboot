@@ -9,8 +9,8 @@ import (
 	"time"
 
 	anthropic "github.com/anthropics/anthropic-sdk-go/v2"
-	"github.com/tingly-dev/tingly-box/agentboot"
-	"github.com/tingly-dev/tingly-box/agentboot/transcript"
+	"github.com/tingly-dev/agentboot"
+	"github.com/tingly-dev/agentboot/transcript"
 )
 
 // maxToolOutput caps a tool result stored in the transcript; the full

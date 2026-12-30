@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/tingly-dev/tingly-box/agentboot"
-	"github.com/tingly-dev/tingly-box/agentboot/protocol"
+	"github.com/tingly-dev/agentboot"
+	"github.com/tingly-dev/agentboot/protocol"
 )
 
 // bareTransport has none of the optional transport interfaces.

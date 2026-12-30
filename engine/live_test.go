@@ -11,10 +11,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tingly-dev/tingly-box/agentboot"
-	"github.com/tingly-dev/tingly-box/agentboot/claude"
-	"github.com/tingly-dev/tingly-box/agentboot/pool"
-	"github.com/tingly-dev/tingly-box/agentboot/process"
+	"github.com/tingly-dev/agentboot"
+	"github.com/tingly-dev/agentboot/claude"
+	"github.com/tingly-dev/agentboot/pool"
+	"github.com/tingly-dev/agentboot/process"
 )
 
 // liveProc is a stand-in Claude Code process that records what it is sent

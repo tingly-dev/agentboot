@@ -11,9 +11,9 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/tingly-dev/tingly-box/agentboot"
-	"github.com/tingly-dev/tingly-box/agentboot/pool"
-	"github.com/tingly-dev/tingly-box/agentboot/process"
+	"github.com/tingly-dev/agentboot"
+	"github.com/tingly-dev/agentboot/pool"
+	"github.com/tingly-dev/agentboot/process"
 )
 
 // serveTurns is a held process that answers every message with one turn,

@@ -3,7 +3,7 @@ package engine
 import (
 	"context"
 
-	"github.com/tingly-dev/tingly-box/agentboot"
+	"github.com/tingly-dev/agentboot"
 )
 
 // resident is the engine's handle on one pooled Claude Code process. Its Conductor

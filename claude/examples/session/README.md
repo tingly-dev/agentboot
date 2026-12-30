@@ -91,7 +91,7 @@ package main
 import (
 	"context"
 	"fmt"
-	ccsession "github.com/tingly-dev/tingly-box/agentboot/claude/session"
+	ccsession "github.com/tingly-dev/agentboot/claude/session"
 )
 
 func main() {

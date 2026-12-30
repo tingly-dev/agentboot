@@ -1,15 +1,13 @@
-module github.com/tingly-dev/tingly-box/agentboot
+module github.com/tingly-dev/agentboot
 
 go 1.26.0
-
-replace github.com/tingly-dev/tingly-box/sandbox => ../sandbox
 
 require (
 	github.com/anthropics/anthropic-sdk-go/v2 v2.24.0
 	github.com/google/uuid v1.6.0
 	github.com/sirupsen/logrus v1.10.2
 	github.com/stretchr/testify v1.12.1
-	github.com/tingly-dev/tingly-box/sandbox v0.0.0-00010101000000-000000000000
+	github.com/tingly-dev/tingly-box/sandbox v0.0.0-20261227091805-ba3e3d03dee8
 	go.uber.org/goleak v1.3.0
 )
 
@@ -53,4 +51,4 @@ require (
 	gopkg.in/yaml.v2 v2.4.0 // indirect
 )
 
-replace github.com/anthropics/anthropic-sdk-go/v2 => ../libs/anthropic-sdk-go
+replace github.com/anthropics/anthropic-sdk-go/v2 => github.com/tingly-dev/anthropic-sdk-go/v2 v2.24.1-0.20261218134302-4b985a085298

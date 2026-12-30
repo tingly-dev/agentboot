@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/tingly-dev/tingly-box/agentboot/protocol"
+	"github.com/tingly-dev/agentboot/protocol"
 )
 
 var updateGolden = flag.Bool("update", false, "rewrite the transcript golden files")

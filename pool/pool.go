@@ -15,7 +15,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/tingly-dev/tingly-box/agentboot"
+	"github.com/tingly-dev/agentboot"
 )
 
 // Sentinel errors returned by [Pool.Open].

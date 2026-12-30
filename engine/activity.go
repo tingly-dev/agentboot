@@ -5,7 +5,7 @@ import (
 	"errors"
 	"time"
 
-	"github.com/tingly-dev/tingly-box/agentboot"
+	"github.com/tingly-dev/agentboot"
 )
 
 // Liveness: a turn is bounded by silence, not by wall clock. Anything the

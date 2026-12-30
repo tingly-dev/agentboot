@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/tingly-dev/tingly-box/agentboot"
-	"github.com/tingly-dev/tingly-box/agentboot/engine/enginetest"
+	"github.com/tingly-dev/agentboot"
+	"github.com/tingly-dev/agentboot/engine/enginetest"
 )
 
 func TestEngineSupport_IsTheAgents(t *testing.T) {

@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/tingly-dev/tingly-box/agentboot/history"
+	"github.com/tingly-dev/agentboot/history"
 )
 
 // Store implements history.SessionReader for Claude Code history.

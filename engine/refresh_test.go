@@ -12,8 +12,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/tingly-dev/tingly-box/agentboot"
-	"github.com/tingly-dev/tingly-box/agentboot/process"
+	"github.com/tingly-dev/agentboot"
+	"github.com/tingly-dev/agentboot/process"
 )
 
 // A Stop that lands after a turn claimed the session but before its prompt was

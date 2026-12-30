@@ -9,8 +9,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/tingly-dev/tingly-box/agentboot/process"
-	"github.com/tingly-dev/tingly-box/agentboot/protocol"
+	"github.com/tingly-dev/agentboot/process"
+	"github.com/tingly-dev/agentboot/protocol"
 )
 
 // stateTransport is an agent that reports its state: "state" events carry

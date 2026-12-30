@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/tingly-dev/tingly-box/agentboot/transcript"
+	"github.com/tingly-dev/agentboot/transcript"
 )
 
 // StreamEvent is the sum type of events flowing on [ExecutionHandle.Events].

@@ -3,7 +3,7 @@ package claude
 import (
 	"testing"
 
-	"github.com/tingly-dev/tingly-box/agentboot/protocol"
+	"github.com/tingly-dev/agentboot/protocol"
 )
 
 // The CLI's stream-json answers a tool_use with a `user` message whose

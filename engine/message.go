@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/tingly-dev/tingly-box/agentboot"
+	"github.com/tingly-dev/agentboot"
 )
 
 // Start claims session id for one turn, records prompt as the user's

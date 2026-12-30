@@ -8,8 +8,8 @@ import (
 	"sync"
 
 	"github.com/sirupsen/logrus"
-	"github.com/tingly-dev/tingly-box/agentboot"
-	"github.com/tingly-dev/tingly-box/agentboot/process"
+	"github.com/tingly-dev/agentboot"
+	"github.com/tingly-dev/agentboot/process"
 )
 
 // Driver implements agentboot.AgentDriver for Claude Code CLI.

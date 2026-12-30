@@ -10,9 +10,9 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/tingly-dev/tingly-box/agentboot"
-	"github.com/tingly-dev/tingly-box/agentboot/claude"
-	"github.com/tingly-dev/tingly-box/agentboot/process"
+	"github.com/tingly-dev/agentboot"
+	"github.com/tingly-dev/agentboot/claude"
+	"github.com/tingly-dev/agentboot/process"
 )
 
 // newSingleTurnFactory returns a FakeFactory whose OnStart decodes exactly
@@ -130,4 +130,3 @@ func TestRunTurnWithPrompter_CtxCancelClosesSession(t *testing.T) {
 		return session.Status() == agentboot.SessionStateTerminated
 	}, time.Second, 5*time.Millisecond, "ctx cancellation should close the whole session, not just abandon the turn")
 }
-

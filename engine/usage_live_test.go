@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tingly-dev/tingly-box/agentboot/process"
+	"github.com/tingly-dev/agentboot/process"
 )
 
 // fixtureTurns splits a captured stream-json run into its turns, each ending

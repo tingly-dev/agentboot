@@ -9,7 +9,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/tingly-dev/tingly-box/agentboot"
+	"github.com/tingly-dev/agentboot"
 )
 
 // Claude Code's own tools the host's session config names.

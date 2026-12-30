@@ -14,8 +14,8 @@ import (
 	"sync/atomic"
 
 	anthropic "github.com/anthropics/anthropic-sdk-go/v2"
-	"github.com/tingly-dev/tingly-box/agentboot"
-	"github.com/tingly-dev/tingly-box/agentboot/claude"
+	"github.com/tingly-dev/agentboot"
+	"github.com/tingly-dev/agentboot/claude"
 )
 
 // Agent is a scripted agentboot.Agent.

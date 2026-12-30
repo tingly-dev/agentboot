@@ -4,7 +4,7 @@ import (
 	"context"
 	"errors"
 
-	"github.com/tingly-dev/tingly-box/agentboot"
+	"github.com/tingly-dev/agentboot"
 )
 
 // ErrNoPool: the engine has no process pool, so it holds no process between

@@ -5,7 +5,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/tingly-dev/tingly-box/agentboot/claude"
+	"github.com/tingly-dev/agentboot/claude"
 )
 
 // liveStore remembers how many background tasks the engine reported at the

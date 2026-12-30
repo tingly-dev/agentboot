@@ -3,7 +3,7 @@ package engine
 import (
 	"time"
 
-	"github.com/tingly-dev/tingly-box/agentboot"
+	"github.com/tingly-dev/agentboot"
 )
 
 // State is what a session is doing now: the State primitive

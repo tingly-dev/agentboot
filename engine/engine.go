@@ -26,9 +26,9 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/tingly-dev/tingly-box/agentboot"
-	"github.com/tingly-dev/tingly-box/agentboot/pool"
-	"github.com/tingly-dev/tingly-box/agentboot/transcript"
+	"github.com/tingly-dev/agentboot"
+	"github.com/tingly-dev/agentboot/pool"
+	"github.com/tingly-dev/agentboot/transcript"
 )
 
 // The transcript vocabulary lives in agentboot/transcript, where an agent

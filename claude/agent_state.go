@@ -1,8 +1,8 @@
 package claude
 
 import (
-	"github.com/tingly-dev/tingly-box/agentboot"
-	"github.com/tingly-dev/tingly-box/agentboot/protocol"
+	"github.com/tingly-dev/agentboot"
+	"github.com/tingly-dev/agentboot/protocol"
 )
 
 // Claude Code's own account of its state. agentboot only compares it with

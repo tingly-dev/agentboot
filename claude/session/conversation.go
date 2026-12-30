@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/tingly-dev/tingly-box/agentboot"
-	"github.com/tingly-dev/tingly-box/agentboot/transcript"
+	"github.com/tingly-dev/agentboot"
+	"github.com/tingly-dev/agentboot/transcript"
 )
 
 // A Claude Code session file is a tree, not a list: every line names the

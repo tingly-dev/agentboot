@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/tingly-dev/tingly-box/agentboot"
+	"github.com/tingly-dev/agentboot"
 )
 
 func prepareEnv(t *testing.T, opts agentboot.ExecutionOptions) string {

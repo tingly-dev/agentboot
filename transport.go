@@ -4,7 +4,7 @@ import (
 	"context"
 	"errors"
 
-	"github.com/tingly-dev/tingly-box/agentboot/protocol"
+	"github.com/tingly-dev/agentboot/protocol"
 )
 
 // AgentTransportFactory creates the protocol state for one execution.

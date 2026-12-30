@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/tingly-dev/tingly-box/agentboot"
+	"github.com/tingly-dev/agentboot"
 )
 
 // Claude Code takes every optional control agentboot defines, takes a message

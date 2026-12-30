@@ -5,8 +5,8 @@ import (
 	"errors"
 	"sync"
 
-	"github.com/tingly-dev/tingly-box/agentboot"
-	"github.com/tingly-dev/tingly-box/agentboot/pool"
+	"github.com/tingly-dev/agentboot"
+	"github.com/tingly-dev/agentboot/pool"
 )
 
 // compactCapture collects what the backend reports about the compaction a

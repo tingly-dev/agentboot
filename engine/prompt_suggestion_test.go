@@ -5,9 +5,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tingly-dev/tingly-box/agentboot"
-	"github.com/tingly-dev/tingly-box/agentboot/engine/enginetest"
-	"github.com/tingly-dev/tingly-box/agentboot/process"
+	"github.com/tingly-dev/agentboot"
+	"github.com/tingly-dev/agentboot/engine/enginetest"
+	"github.com/tingly-dev/agentboot/process"
 )
 
 func suggestion(t *testing.T, h *process.FakeHandle, text string) {

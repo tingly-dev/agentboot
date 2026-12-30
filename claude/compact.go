@@ -4,8 +4,8 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/tingly-dev/tingly-box/agentboot"
-	"github.com/tingly-dev/tingly-box/agentboot/protocol"
+	"github.com/tingly-dev/agentboot"
+	"github.com/tingly-dev/agentboot/protocol"
 )
 
 // Compaction and context size, as Claude Code 2.1.259 reports them (see

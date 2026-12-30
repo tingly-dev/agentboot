@@ -4,9 +4,11 @@ AgentBoot runs the **Claude Code CLI** as a subprocess and speaks its
 stream-JSON/control protocol: process management, protocol parsing, and
 permission/ask routing behind one `AgentService` entry point.
 
-It is an internal library of tingly-box, kept as its own Go module so the
-dependency direction stays clean (agentboot never imports tingly-box
-internals). The execution core (`Runner` + `AgentDriver` + `AgentTransport` +
+It was split out of [tingly-box](https://github.com/tingly-dev/tingly-box)
+(history preserved) and never imports tingly-box internals; its only
+tingly-box dependency is the `sandbox` module.
+
+The execution core (`Runner` + `AgentDriver` + `AgentTransport` +
 `process`/`protocol`) is agent-neutral — that seam exists for testability
 (scripted fake processes) and as the extension point if another CLI agent is
 ever added — but Claude Code is the only implemented backend, and the message
@@ -20,8 +22,7 @@ plumbing with no consumer outside this module today — grep the consumer tree
 before assuming otherwise if that ever needs revisiting. That boundary is
 kept by convention and code review, not by the compiler: nothing currently
 needs the stronger guarantee a Go `internal/` package would give, and this
-module is only ever consumed from within the same repo via `go.work`, not
-published externally. Everything below is what tingly-box actually imports;
+module is consumed by tingly-box. Everything below is what tingly-box actually imports;
 treat this as the change-review checklist, not an aspiration.
 
 - **Production entry point** — `AgentService` (`NewService`, `Execute`, `Run`,
@@ -106,8 +107,8 @@ import (
     "fmt"
     "log"
 
-    "github.com/tingly-dev/tingly-box/agentboot"
-    "github.com/tingly-dev/tingly-box/agentboot/claude"
+    "github.com/tingly-dev/agentboot"
+    "github.com/tingly-dev/agentboot/claude"
 )
 
 func main() {

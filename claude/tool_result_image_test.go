@@ -3,7 +3,7 @@ package claude
 import (
 	"testing"
 
-	"github.com/tingly-dev/tingly-box/agentboot/protocol"
+	"github.com/tingly-dev/agentboot/protocol"
 )
 
 // A 1x1 PNG, base64.
