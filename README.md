@@ -394,4 +394,9 @@ patterns.
 
 ## License
 
-See repository `LICENSE.txt`.
+This project is available under:
+- **MPL-2.0 · © Tingly Dev** – See [LICENSE](./LICENSE)
+- **Commercial License · © Tingly Dev** – See [LICENSE-COMMERCIAL.txt](./LICENSE-COMMERCIAL.txt)
+
+For commercial licensing inquiries, contact [box@tingly.dev](mailto:box@tingly.dev).
+Copyright and contribution terms: [NOTICE](./NOTICE).
