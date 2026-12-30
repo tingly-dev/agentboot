@@ -41,6 +41,25 @@ func NewAgentWithConfig(config Config) *Agent {
 	}
 }
 
+// NewAgentWithProcessFactory creates a Claude agent that starts the real
+// claude CLI (resolved as NewAgentWithConfig does) through the supplied
+// [process.Factory]. It is how a host wraps or places the process (a
+// sandbox, a remote shell): the factory sees every [process.LaunchSpec],
+// including the host-defined LaunchExtra, and may refuse to start it.
+func NewAgentWithProcessFactory(config Config, factory process.Factory) *Agent {
+	driver := NewDriver(config)
+	runner := agentboot.NewRunnerWithFactoryAndConfig(
+		driver,
+		func() agentboot.AgentTransport { return NewTransport() },
+		factory,
+		runnerConfig(config),
+	)
+	return &Agent{
+		runner: runner,
+		driver: driver,
+	}
+}
+
 // NewAgentWithFactory creates a Claude agent that uses the supplied
 // [process.Factory] instead of the OS exec factory. Tests inject a factory
 // from agentboot/claude/fixture to substitute the claude binary with a
